@@ -31,6 +31,16 @@ services:
     networks:
       - app-net
 
+  frontend:
+    build: ./frontend
+    container_name: angular-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
 networks:
   app-net:
 
